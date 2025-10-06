@@ -6,15 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grid Layout</title>
   <style>
-    *{
+    * {
       margin: 0;
       padding: 0;
       color: #ffffff;
     }
+
     .grid-layout {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       height: 500px;
+    }
+
+    .grid-layout h1 {
+      padding: 15px;
     }
 
     .container1 {
@@ -23,6 +29,9 @@
 
     .container2 {
       height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .div1 {
@@ -33,6 +42,7 @@
     .div2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       height: 50%;
     }
 
@@ -42,6 +52,23 @@
 
     .div4 {
       background-color: cadetblue;
+    }
+
+    @media screen and (max-width: 576px) {
+      .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        /* height: 500px; */
+      }
+
+      .div2 {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      .grid-layout .container1, .div1, .div3, .div4 {
+        height: 350px;
+      }
     }
   </style>
 </head>
